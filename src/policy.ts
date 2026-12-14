@@ -1,5 +1,5 @@
 export const DEFAULT_API_BASE = 'https://pixelloom.dev/v1';
-export const USER_AGENT = '@pixelloom/mcp-server/0.1.0';
+export const USER_AGENT = '@pixelloom/mcp-server/0.1.1';
 export const DEFAULT_POLL_AFTER_S = 15;
 export const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
 export const IMAGE_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);

@@ -1,7 +1,7 @@
 {
   "name": "@pixelloom/mcp-server",
   "mcpName": "io.github.beyondfashion-ai/pixelloom",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local stdio MCP server for Pixelloom",
   "repository": "https://github.com/beyondfashion-ai/pixelloom-mcp",
   "homepage": "https://github.com/beyondfashion-ai/pixelloom-mcp",

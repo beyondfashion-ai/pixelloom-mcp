@@ -21,7 +21,7 @@ export function createServer(options: ServerOptions = {}): McpServer {
     inputDir: env.PIXELLOOM_INPUT_DIR,
     fetchImpl: options.fetchImpl,
   });
-  const server = new McpServer({ name: 'io.github.beyondfashion-ai/pixelloom', version: '0.1.0' });
+  const server = new McpServer({ name: 'io.github.beyondfashion-ai/pixelloom', version: '0.1.1' });
   registerAccountTools(server, client);
   registerPricingTools(server, client);
   registerUploadTools(server, client);
