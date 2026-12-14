@@ -1,0 +1,36 @@
+{
+  "name": "@pixelloom/mcp-server",
+  "mcpName": "io.github.beyondfashion-ai/pixelloom",
+  "version": "0.1.0",
+  "description": "Local stdio MCP server for Pixelloom",
+  "repository": "https://github.com/beyondfashion-ai/pixelloom-mcp",
+  "homepage": "https://github.com/beyondfashion-ai/pixelloom-mcp",
+  "keywords": ["pixelloom", "mcp", "model-context-protocol", "video-generation"],
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "pixelloom-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.js",
+    "lint": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.3",
+    "typescript": "^5.9.3"
+  }
+}

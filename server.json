@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.beyondfashion-ai/pixelloom",
+  "description": "Generate short silent videos from images or text with Pixelloom (local stdio).",
+  "repository": {
+    "url": "https://github.com/beyondfashion-ai/pixelloom-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@pixelloom/mcp-server",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PIXELLOOM_API_KEY",
+          "description": "Your Pixelloom API key",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "PIXELLOOM_ALLOW_PAID",
+          "description": "Set to 1 to let the agent create paid renders (10 credits each). Off by default.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

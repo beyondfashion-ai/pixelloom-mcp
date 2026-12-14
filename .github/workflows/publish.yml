@@ -1,0 +1,23 @@
+# This workflow takes effect only after this package is moved to its own repository; the paths in this file assume that layout and need no working-directory setting.
+name: publish
+
+# Not yet used: this workflow is intentionally manual-trigger only. mcp-publisher login github-oidc and publish are manual follow-up steps that require an organization Owner.
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm publish --access public --provenance
