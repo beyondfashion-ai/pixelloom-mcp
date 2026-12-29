@@ -2,6 +2,8 @@
 
 A local-only Model Context Protocol server that connects MCP clients to Pixelloom over stdio. It uses the official MCP TypeScript SDK and talks to the Pixelloom API from the user's machine.
 
+> **Pixelloom is opening soon.** New video renders are temporarily paused, and the API returns `503 intake_paused` until intake reopens. Existing render credits stay available. Join the waitlist for early access and launch benefits: https://pixelloom.dev/waitlist?source=mcp
+
 ## Product limits
 
 - Renders are silent MP4 clips, about 5.17 seconds long (124 frames at 24 fps).
