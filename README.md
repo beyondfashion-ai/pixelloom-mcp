@@ -2,16 +2,16 @@
 
 A local-only Model Context Protocol server that connects MCP clients to Pixelloom over stdio. It uses the official MCP TypeScript SDK and talks to the Pixelloom API from the user's machine.
 
-> **Pixelloom is opening soon.** New video renders are temporarily paused, and the API returns `503 intake_paused` until intake reopens. Existing render credits stay available. Join the waitlist for early access and launch benefits: https://pixelloom.dev/waitlist?source=mcp
+> **Limited preview open.** Direct API renders are open (1 active render, 3 per UTC day). Credit purchases are temporarily paused — join the waitlist and sign in with the same email for 30 free trial credits (3 renders): https://pixelloom.dev/waitlist?source=mcp
 
 ## Product limits
 
 - Renders are silent MP4 clips, about 5.17 seconds long (124 frames at 24 fps).
 - Landscape output is 1344×768; portrait output is 768×1344.
-- Input images must not contain people.
+- This server cannot send the `likeness_consent` confirmation, so input images that show a photoreal person are rejected here. Use the direct API for those. Drawings, illustrations, objects and places work normally.
 - Credit checkout is PayPal-only. This server never buys credits.
 - One render costs 10 credits according to the published API pricing. Check `get_pricing` for current pricing before creating a render.
-- Uploads require a completed credit purchase under the API's current policy.
+- Uploads require available render credits (at least 10) or a completed credit purchase.
 
 ## Install and run
 
@@ -31,7 +31,7 @@ Paid renders are off by default. `create_render` deducts 10 credits from the acc
 
 ## Prompt guidance
 
-Prompts are passed through as supplied and must be at most 1,500 characters. Pixelloom accepts one image for `i2v` (`first_frame`) and two for `flf2v` (`first_frame`, `last_frame`); image references in prose do not upload images. Use English and one `### Segment 1` with a `pictures:` line. For `t2v`, write `pictures: none`; for `i2v`, describe `<Picture 1>` as the first frame; for `flf2v`, identify `<Picture 1>` as the first and `<Picture 2>` as the last frame and describe continuous action between them. Time cues use `[at Xs]` within 0–5.17 seconds. Do not include people in input images.
+Prompts are passed through as supplied and must be at most 1,500 characters. Pixelloom accepts one image for `i2v` (`first_frame`) and two for `flf2v` (`first_frame`, `last_frame`); image references in prose do not upload images. Use English and one `### Segment 1` with a `pictures:` line. For `t2v`, write `pictures: none`; for `i2v`, describe `<Picture 1>` as the first frame; for `flf2v`, identify `<Picture 1>` as the first and `<Picture 2>` as the last frame and describe continuous action between them. Time cues use `[at Xs]` within 0–5.17 seconds. This tool cannot send the `likeness_consent` confirmation, so input images that show a photoreal person are rejected here. Use the direct API for those.
 
 ## Tools
 
